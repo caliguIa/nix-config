@@ -4,7 +4,7 @@
             useDHCP = true;
             defaultGateway = {
                 address = "192.168.0.1";
-                interface = "enp1s0";
+                interface = "enp1s0f0";
             };
             # Full lockdown: no trustedInterfaces. Every port is explicit and
             # scoped to the interface that legitimately needs it.
@@ -12,7 +12,7 @@
                 enable = true;
                 interfaces = {
                     # LAN: only file sharing (SMB), SSH and mDNS discovery.
-                    enp1s0 = {
+                    enp1s0f0 = {
                         allowedTCPPorts = [
                             22
                             445

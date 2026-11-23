@@ -165,6 +165,19 @@
                 };
             };
             services.qbittorrent = mediaService {
+                # Pinned to 5.2.4 (nixpkgs ships 5.3.0); drop once 5.3.x is usable.
+                # 5.2.x doesn't compile against libtorrent 2.1, so use the 2.0 series.
+                package = (pkgs.qbittorrent-nox.override {
+                    libtorrent-rasterbar = pkgs.libtorrent-rasterbar-2_0_x;
+                }).overrideAttrs (finalAttrs: {
+                    version = "5.2.4";
+                    src = pkgs.fetchFromGitHub {
+                        owner = "qbittorrent";
+                        repo = "qBittorrent";
+                        rev = "release-${finalAttrs.version}";
+                        hash = "sha256-HCfcwO8GEi4Ixfa+Ue2vgWyp407R3VDGRoLxUqJl1eM=";
+                    };
+                });
                 webuiPort = 8080;
                 serverConfig = {
                     LegalNotice.Accepted = true;

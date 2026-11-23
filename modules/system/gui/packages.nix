@@ -7,8 +7,9 @@
         environment.systemPackages = with pkgs; [
             bruno
             claude-code
-            herdr
+            dua
             glib.bin
+            herdr
             keyguard
             laravel-artisan
             skills

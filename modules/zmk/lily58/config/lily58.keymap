@@ -21,6 +21,27 @@
         GUI_ARROW(gui_j, J, DOWN)
         GUI_ARROW(gui_k, K, UP)
         GUI_ARROW(gui_l, L, RIGHT)
+
+        // A hold-tap resolved as a tap sends press+release back-to-back on
+        // key release, so the key is "down" for ~0ms. Games that sample
+        // keyboard state once per frame (Hitman WoA, GTA V Enhanced) never
+        // see it. Hold the tapped key for tap-ms instead.
+        slow_kp: slow_kp {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <0>;
+            tap-ms = <30>;
+            bindings = <&macro_param_1to1>, <&kp MACRO_PLACEHOLDER>;
+        };
+
+        // &lt with the tap routed through slow_kp; other settings match &lt.
+        lt_slow: lt_slow {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&slow_kp>;
+        };
 };
 
 keymap {
@@ -33,7 +54,7 @@ keymap {
 &kp TAB    &kp Q  &kp W  &kp E     &kp R      &kp T                                     &kp Y     &kp U      &kp I      &kp O     &kp P     &kp MINUS
 &kp ESC    &kp A  &kp S  &kp D     &kp F      &kp G                                     &gui_h    &gui_j     &gui_k     &gui_l    &kp SEMI  &kp SQT
 &kp LSHFT  &kp Z  &kp X  &kp C     &kp V      &kp B     &kp LBKT        &kp RBKT        &kp N     &kp M      &kp COMMA  &kp DOT   &kp FSLH  &kp RSHFT
-                         &kp LALT  &kp LCTRL  &kp LGUI  &lt LNUM SPACE  &lt RNUM ENTER  &kp RGUI  &kp RCTRL  &kp BSPC
+                         &kp LALT  &kp LCTRL  &kp LGUI  &lt_slow LNUM SPACE  &lt_slow RNUM ENTER  &kp RGUI  &kp RCTRL  &kp BSPC
         >;
     };
 
