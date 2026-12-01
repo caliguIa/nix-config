@@ -88,9 +88,32 @@
                 open = true;
                 modesetting.enable = true;
                 powerManagement.enable = true;
+                # The monitor hangs off the iGPU's HDMI (FreeSync over HDMI is amdgpu-only),
+                # so sway composites on the iGPU and games are offloaded to the 3080.
+                # On Wayland prime only gates the offload env in the gaming module
+                # (Steam + nvidia-offload); the bus IDs feed X11 config that never runs.
+                # Bus IDs are decimal: 0c:00.0 -> 12.
+                prime = {
+                    offload.enable = true;
+                    amdgpuBusId = "PCI:12@0:0:0";
+                    nvidiaBusId = "PCI:1@0:0:0";
+                };
             };
 
             services.xserver.videoDrivers = [ "nvidia" ];
+
+            # The display GPU must exist before greetd starts its sway; loaded from
+            # the root fs, amdgpu came up ~2s after greetd and only just won the race.
+            hardware.amdgpu.initrd.enable = true;
+
+            # FreeSync range is 48-75 Hz; stay under the top so VRR, not vsync, paces frames.
+            # DXVK 3.x dropped DXVK_FRAME_RATE; a launch option setting DXVK_CONFIG
+            # replaces this. vkd3d-proton (D3D12) still reads VKD3D_FRAME_RATE.
+            # MangoHud covers the rest.
+            environment.sessionVariables = {
+                DXVK_CONFIG = "dxvk.maxFrameRate = 72";
+                VKD3D_FRAME_RATE = "72";
+            };
 
             services.btrfs.autoScrub = {
                 enable = true;
