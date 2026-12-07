@@ -15,7 +15,7 @@ in
         final: prev:
         lib.mapAttrs (
             name: pkg:
-            # Shadowing nixpkgs is allowed (keyguard does it on purpose), but say so once nixpkgs catches up.
+            # Shadowing nixpkgs is allowed, but say so once nixpkgs catches up.
             lib.warnIf (
                 prev ? ${name} && lib.versionAtLeast prev.${name}.version pkg.version
             ) "pkgs/${name}: nixpkgs has ${prev.${name}.version}, drop the local copy" pkg

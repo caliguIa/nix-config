@@ -10,7 +10,6 @@
             dua
             glib.bin
             herdr
-            keyguard
             laravel-artisan
             skills
             slack
