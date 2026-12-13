@@ -36,6 +36,27 @@
                 enableWsi = true;
                 capSysNice = false;
             };
+            # Xbox One/Series (GIP) pads go to xone; xpad is swapped for xpad-noone.
+            # Needed for the GameSir G7 Pro dongle: in its XInput mode it presents
+            # 3537:1004 over GIP, but xpad's table pins that ID to the Xbox 360
+            # protocol (it's also the T4 Kaleid's), so rumble packets are ignored.
+            # This is hardware.xone minus the Microsoft-adapter firmware and the
+            # mt76x2u blacklist, plus xone PR #228: xone resets the device in probe,
+            # the GameSir dongle re-enumerates on reset, and probing loops forever.
+            # Drop the patch once xone > 0.5.8 includes it.
+            boot.blacklistedKernelModules = [ "xpad" ];
+            boot.extraModulePackages = [
+                (config.boot.kernelPackages.xone.overrideAttrs (old: {
+                    patches = (old.patches or [ ]) ++ [
+                        (pkgs.fetchpatch {
+                            name = "xone-gamesir-skip-reset.patch";
+                            url = "https://github.com/PolybiusPro/xone/commit/ff31585ea713d87803dea91be4c6abbf2aea3693.patch";
+                            hash = "sha256-F4uVhFOJFMgcERxIZxOgqCg5/spezSyvMmf7VsQF11E=";
+                        })
+                    ];
+                }))
+            ];
+            hardware.xpad-noone.enable = true;
             programs.gamemode = {
                 enable = true;
                 settings.general.renice = 10;
@@ -48,6 +69,8 @@
                 pkgs.mesa-demos
                 pkgs.libva-utils
                 pkgs.moonlight-qt
+                pkgs.runelite
+                pkgs.bolt-launcher
             ]
             # Replaces nixpkgs' enableOffloadCmd script, which lacks NODEVICE_SELECT.
             ++ lib.optional offload (
