@@ -42,6 +42,9 @@
             boot.initrd.luks.devices."luks-a647cd97-fe51-4803-a017-c095d426733b" = {
                 device = "/dev/disk/by-uuid/a647cd97-fe51-4803-a017-c095d426733b";
                 crypttabExtraOpts = [ "tpm2-device=auto" ];
+                # NVMe + AES-NI: encrypt inline instead of bouncing every bio through
+                # the dm-crypt workqueues (lower read latency while streaming assets).
+                bypassWorkqueues = true;
             };
 
             fileSystems."/" = {
