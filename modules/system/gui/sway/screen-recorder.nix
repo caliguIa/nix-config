@@ -13,7 +13,7 @@
             '';
         in
         {
-            programs.dank-material-shell.plugins.screenRecorder.src = inputs.dms-screen-recorder;
+            programs.dux-shell.plugins.screenRecorder.src = inputs.dms-screen-recorder;
             # Plain package: the plugin records via the portal, so the
             # cap_sys_admin gsr-kms-server wrapper isn't needed.
             environment.systemPackages = [ pkgs.gpu-screen-recorder ];

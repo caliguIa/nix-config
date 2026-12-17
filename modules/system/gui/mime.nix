@@ -9,7 +9,7 @@
                 "application/yaml" = "nvim.desktop";
                 "audio/*" = "mpv.desktop";
                 "image/*" = "imv.desktop";
-                "inode/directory" = "org.gnome.Nautilus.desktop";
+                "inode/directory" = "dev.duxlabs.files.desktop";
                 "text/*" = "nvim.desktop";
                 "text/html" = [
                     "zen-twilight.desktop"

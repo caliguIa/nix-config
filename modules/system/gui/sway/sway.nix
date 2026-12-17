@@ -54,10 +54,9 @@
             # rerun the chooser each time. Granting restore tokens lets the
             # follow-ups reuse the pick; "transient" lasts only while the app runs.
             systemd.user.services.xdg-desktop-portal-wlr.environment.XDPW_PERSIST_MODE = "transient";
-            xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
             xdg.portal.config.sway = {
                 "org.freedesktop.impl.portal.FileChooser" = [
-                    "gnome"
+                    "dfiles"
                     "gtk"
                 ];
                 "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];

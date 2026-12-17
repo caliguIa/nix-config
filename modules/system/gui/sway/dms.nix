@@ -1,4 +1,4 @@
-{ inputs, user, ... }:
+{ user, ... }:
 {
     flake.modules.nixos.gui =
         {
@@ -221,7 +221,7 @@
                         pkgs.coreutils
                     ]
                 }
-                dms=${config.programs.dank-material-shell.package}/bin/dms
+                dms=${config.programs.dux-shell.package}/bin/dms
                 sid=$(loginctl list-sessions --json=short \
                     | jq -r --arg u "$USER" '.[] | select(.user == $u and .seat != null) | .session' \
                     | head -n1)
@@ -237,16 +237,18 @@
             '';
         in
         {
-            imports = [ inputs.dms.nixosModules.dank-material-shell ];
-
-            programs.dank-material-shell = {
+            programs.dux-shell = {
                 enable = true;
                 systemd.enable = true;
                 systemd.target = "sway-session.target";
-                enableAudioWavelength = false;
-                enableDynamicTheming = false;
-                enableCalendarEvents = false;
+                # Static theme and no audio visualiser, so skip their helpers.
+                excludePackages = [
+                    pkgs.matugen
+                    pkgs.cava
+                ];
             };
+            # useAutoLocation (weather) needs it; the nixpkgs module doesn't enable it.
+            services.geoclue2.enable = true;
 
             systemd.user.services.dms.serviceConfig = {
                 ExecStartPre = [ "-${applyDmsSettings}" ];

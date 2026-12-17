@@ -51,7 +51,7 @@ in
                     '';
                 };
 
-            programs.dms-greeter.compositor.customConfig = builtinKeyboard;
+            services.displayManager.dux-greeter.compositor.customConfig = builtinKeyboard;
             # The LUKS fallback and TTYs are typed on the built-in keyboard.
             console.useXkbConfig = lib.mkForce false;
             console.keyMap = "uk";
