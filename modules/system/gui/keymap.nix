@@ -1,11 +1,6 @@
 {
-    flake.modules.nixos.gui = { lib, pkgs, ... }: {
+    flake.modules.nixos.gui = { pkgs, ... }: {
         environment.systemPackages = with pkgs; [ keyd ];
-        # The external keyboards (Lily58, Idobao80) are US. Hosts with a non-US
-        # built-in keyboard set its layout per device on keyd's virtual keyboard.
-        services.xserver.xkb.layout = lib.mkDefault "us";
-        # Console follows the same layout.
-        console.useXkbConfig = true;
         services.logind.settings.Login = {
             HandlePowerKey = "ignore";
             HandlePowerKeyLongPress = "poweroff";

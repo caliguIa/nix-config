@@ -50,13 +50,9 @@
             bindsym Mod1+Shift+l move right
 
             bindsym $mod+m fullscreen toggle
-            bindsym $mod+r exec dms ipc call spotlight toggle
-            bindsym $mod+e exec nautilus --new-window
+            bindsym $mod+e exec dms ipc call spotlight toggle
             bindsym $mod+q kill
 
-            bindsym $mod+backslash splith
-            bindsym $mod+minus splitv
-            bindsym $mod+t layout toggle tabbed split
             bindsym $mod+Shift+space floating toggle
             bindsym $mod+Return exec ghostty
             bindsym $mod+Shift+c reload
@@ -78,7 +74,6 @@
             bindsym $mod+n exec dms ipc call notifications toggle
             bindsym $mod+comma exec dms ipc call settings focusOrToggle
             bindsym $mod+x exec dms ipc call powermenu toggle
-            bindsym $mod+Escape exec dms ipc call lock lock
             bindsym $mod+Shift+v exec dms ipc call clipboard toggle
             bindsym Ctrl+Alt+Delete exec dms ipc call processlist focusOrToggle
             bindsym $mod+Shift+slash exec dms ipc call keybinds toggle sway
