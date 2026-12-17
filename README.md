@@ -26,8 +26,8 @@ Rather than defining config directly, modules contribute to named buckets:
 
 - `flake.modules.{nixos,hjem}.{core,gui,laptop,host_<name>}`
 
-`gui` is a sway + DankMaterialShell desktop with GNOME apps (Nautilus,
-GNOME keyring) and Adwaita theming.
+`gui` is a sway + Dux Shell desktop (with Dux Files, Dux Calendar and Dux
+Greeter, all from nixpkgs), GNOME keyring and Adwaita theming.
 
 flake-parts merges these definitions, so many files can each append to the same
 bucket. Hosts compose the buckets they need via `imports`.
